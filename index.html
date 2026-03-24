@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Gift 🎁</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:monospace;
+  background:black;
+  color:#00ff00;
+  overflow:hidden;
+}
+button{
+  padding:12px 25px;
+  margin:10px;
+  font-size:18px;
+  cursor:pointer;
+}
+.spin{
+  font-size:60px;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+#terminal{
+  text-align:left;
+  padding:20px;
+  font-size:14px;
+  white-space:pre-line;
+}
+.blink{
+  animation:blink 0.5s infinite;
+}
+@keyframes blink{
+  50%{opacity:0;}
+}
+</style>
+
+</head>
+<body>
+
+<div id="content">
+  <h2>😎 Anuj kya aap iPhone jeetna chahte hain woh phi pro pro pro ultra max 1818?</h2>
+  <button onclick="start()">Yes</button>
+  <button onclick="start()">Yes</button>
+</div>
+
+<audio id="beep" src="https://www.myinstants.com/media/sounds/beep.mp3"></audio>
+
+<script>
+
+function start(){
+  document.getElementById("content").innerHTML = `
+    <h2>🎡 Spinning...</h2>
+    <div class="spin">🎯</div>
+  `;
+  setTimeout(win,3000);
+}
+
+function win(){
+  document.getElementById("content").innerHTML = `
+    <h2>😳 You WON iPhone 15!</h2>
+    <p>Processing...</p>
+  `;
+  setTimeout(hack,3000);
+}
+
+function hack(){
+  document.getElementById("content").innerHTML = `
+    <h2 class="blink">⚠ SYSTEM BREACH DETECTED ⚠</h2>
+    <div id="terminal"></div>
+  `;
+
+  let lines = [
+    "Initializing hack module...",
+    "Bypassing security...",
+    "Accessing device...",
+    "Fetching contacts...",
+    "Uploading photos...",
+    "Tracking location...",
+    "Injecting payload...",
+    "System override complete..."
+  ];
+
+  let i = 0;
+  let terminal = document.getElementById("terminal");
+
+  let interval = setInterval(()=>{
+    if(i < lines.length){
+      terminal.innerHTML += "> " + lines[i] + "\n";
+      document.getElementById("beep").play();
+      i++;
+    } else {
+      clearInterval(interval);
+      setTimeout(reveal,2000);
+    }
+  },700);
+}
+
+function reveal(){
+  document.body.style.background="black";
+  document.getElementById("content").innerHTML = `
+    <h1>😂😂  Hi Hi Hi Ha Ha Ho Ho!</h1>
+    <h2>Shri Gamaar devta 😈</h2>
+    
+  `;
+}
+
+</script>
+
+</body>
+</html>
